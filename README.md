@@ -1,6 +1,6 @@
 # Data-Hackathon
 
-End-to-end 12-hour-track pipeline for explainable heart disease risk modeling.
+End-to-end 12-hour-track pipeline for explainable heart disease risk modeling with an interactive Streamlit UI.
 
 ## 1) Setup
 
@@ -17,6 +17,8 @@ Save your CSV as:
 ```bash
 data/raw/heart_disease.csv
 ```
+
+Current default in this repo: `heart.csv` format copied to `data/raw/heart_disease.csv`.
 
 Supported schemas:
 - `ID, Age, Gender, Height_cm, Weight_kg, BMI, Daily_Steps, Calories_Intake, Hours_of_Sleep, Heart_Rate, Blood_Pressure, Exercise_Hours_per_Week, Smoker, Alcohol_Consumption_per_Week, Diabetic, Heart_Disease`
@@ -47,6 +49,7 @@ Outputs:
 
 - Blood pressure parsing to `Systolic_BP`, `Diastolic_BP`, `Pulse_Pressure`
 - Binary mapping for `Smoker`, `Diabetic`, `Heart_Disease`
+- Automatic duplicate row removal before modeling (`drop_duplicates`)
 - Leakage-safe splits (train/val/test, stratified)
 - Class imbalance reporting and weighted models
 - Baseline + stronger models with threshold optimization
@@ -65,7 +68,8 @@ PYTHONPATH=src streamlit run app.py
 ```
 
 UI features:
-- interactive prediction form
+- interactive prediction form with readable labels
+- user-friendly categorical inputs (e.g., Yes/No instead of 0/1)
 - risk probability and band
 - top local risk drivers
 - action-oriented what-if guidance
