@@ -1,6 +1,6 @@
 # Data-Hackathon
 
-End-to-end 12-hour-track pipeline for explainable heart disease risk modeling with an interactive Streamlit UI.
+This project predicts heart disease risk from common health-check variables and shows the result in a simple web app.
 
 ## 1) Setup
 
@@ -8,6 +8,12 @@ End-to-end 12-hour-track pipeline for explainable heart disease risk modeling wi
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
+```
+
+If you already created the environment before, just run:
+
+```bash
+source .venv/bin/activate
 ```
 
 ## 2) Dataset location
@@ -18,11 +24,24 @@ Save your CSV as:
 data/raw/heart_disease.csv
 ```
 
-Current default in this repo: `heart.csv` format copied to `data/raw/heart_disease.csv`.
-
-Supported schemas:
-- `ID, Age, Gender, Height_cm, Weight_kg, BMI, Daily_Steps, Calories_Intake, Hours_of_Sleep, Heart_Rate, Blood_Pressure, Exercise_Hours_per_Week, Smoker, Alcohol_Consumption_per_Week, Diabetic, Heart_Disease`
+Expected columns:
 - `age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal, target`
+
+Simple descriptions:
+- `age`: age in years
+- `sex`: biological sex (`0` or `1`)
+- `cp`: chest pain type (`0` to `3`)
+- `trestbps`: resting blood pressure
+- `chol`: cholesterol level
+- `fbs`: high fasting blood sugar (`0`/`1`)
+- `restecg`: resting ECG result
+- `thalach`: max heart rate
+- `exang`: exercise-related chest pain (`0`/`1`)
+- `oldpeak`: ST depression value
+- `slope`: slope value (`0` to `2`)
+- `ca`: number of major vessels (`0` to `4`)
+- `thal`: thalassemia category (`0` to `3`)
+- `target`: output label (`0` = lower risk, `1` = higher risk)
 
 ## 3) Run EDA
 
@@ -33,6 +52,8 @@ PYTHONPATH=src python scripts/eda.py --data data/raw/heart_disease.csv --outdir 
 Outputs:
 - `outputs/figures/*.png`
 - `outputs/tables/*.csv`
+
+This step creates charts and summary tables so you can quickly understand the data.
 
 ## 4) Train models
 
@@ -45,15 +66,16 @@ Outputs:
 - `outputs/models/best_model.joblib`
 - `outputs/explainability/permutation_importance.csv`
 
+This step trains multiple models, selects the best one, and saves it for the UI.
+
 ## 5) What this pipeline handles
 
-- Blood pressure parsing to `Systolic_BP`, `Diastolic_BP`, `Pulse_Pressure`
-- Binary mapping for `Smoker`, `Diabetic`, `Heart_Disease`
-- Automatic duplicate row removal before modeling (`drop_duplicates`)
-- Leakage-safe splits (train/val/test, stratified)
-- Class imbalance reporting and weighted models
-- Baseline + stronger models with threshold optimization
-- Calibration-aware evaluation and explainability output
+- Uses the `heart.csv` feature set listed above
+- Removes duplicate rows automatically
+- Splits data safely into train/validation/test sets
+- Handles class imbalance with weighted models
+- Trains several models and picks the best one
+- Saves feature-importance output to explain top risk drivers
 
 ## 6) Next recommended additions
 
@@ -69,7 +91,10 @@ PYTHONPATH=src streamlit run app.py
 
 UI features:
 - interactive prediction form with readable labels
-- user-friendly categorical inputs (e.g., Yes/No instead of 0/1)
+- user-friendly inputs (for example, Yes/No instead of 0/1 where possible)
 - risk probability and band
 - top local risk drivers
 - action-oriented what-if guidance
+
+Note:
+- This project is for learning and hackathon use. It is not medical advice.
